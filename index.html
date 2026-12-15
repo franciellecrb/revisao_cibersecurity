@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16"><meta name="description" content="Cyber Quiz Battle — jogo de revisão de Segurança da Informação.">
+  <title>Cyber Quiz Battle</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="app-shell">
+    <header class="topbar"><a class="brand" href="#inicio" aria-label="Cyber Quiz Battle início"><span class="brand-mark">C</span><span>CYBER<span class="brand-accent">QUIZ</span><small>BATTLE / SECURITY TRAINING</small></span></a><div class="top-status"><span class="status-dot"></span> MODO INDIVIDUAL</div></header>
+    <section id="screen-home" class="screen active">
+      <div class="hero-grid"><div class="hero-copy"><p class="eyebrow">TREINAMENTO DE SEGURANÇA DA INFORMAÇÃO</p><h1>O conhecimento<br>é sua melhor <span>defesa.</span></h1><p class="lead">Encare desafios, identifique ameaças e avance por 8 áreas da Segurança da Informação.</p>
+        <div class="feature-row"><div><b>08</b><span>RODADAS</span></div><div><b>20s</b><span>POR QUESTÃO</span></div><div><b>48</b><span>QUESTÕES NO BANCO</span></div></div>
+        <div class="start-panel"><label for="player-name">IDENTIFICAÇÃO DO JOGADOR</label><input id="player-name" maxlength="18" placeholder="Digite seu apelido" autocomplete="nickname"><button id="start-btn" class="btn btn-primary">INICIAR MISSÃO <span>→</span></button><p class="microcopy">As rodadas são desbloqueadas em sequência. Respostas incorretas voltam em uma rodada extra de reforço.</p></div>
+      </div><div class="hero-visual"><div class="radar"><div class="radar-ring ring-1"></div><div class="radar-ring ring-2"></div><div class="radar-ring ring-3"></div><div class="radar-cross"></div><div class="radar-core"><span>盾</span></div><i class="radar-sweep"></i><span class="radar-tag tag-one">THREAT DETECTED</span><span class="radar-tag tag-two">SYSTEM ONLINE</span><span class="radar-tag tag-three">SECURE / 01</span></div><div class="hero-code">01 / DEFEND<br>02 / ANALYZE<br>03 / RESPOND</div></div></div>
+      <div class="home-footer"><span>CYBER QUIZ BATTLE <b>v1.0</b></span><span>APRENDA • IDENTIFIQUE • PROTEJA</span></div>
+    </section>
+    <section id="screen-map" class="screen">
+      <div class="section-heading"><div><p class="eyebrow">CENTRAL DE OPERAÇÕES</p><h2>Mapa de missões</h2><p class="muted">Conclua uma rodada para liberar a próxima.</p></div><div class="player-chip"><span class="avatar">◈</span><span id="map-player">JOGADOR</span></div></div>
+      <div class="overall-progress"><div class="progress-meta"><span>PROGRESSO GERAL</span><b id="map-progress-label">0 / 8 RODADAS</b></div><div class="progress-track"><i id="map-progress-bar"></i></div></div>
+      <div id="round-grid" class="round-grid"></div>
+      <div class="map-bottom"><div><span class="muted tiny">PONTUAÇÃO ATUAL</span><strong id="map-score">0 XP</strong></div><button id="continue-btn" class="btn btn-primary">CONTINUAR <span>→</span></button></div>
+    </section>
+    <section id="screen-game" class="screen">
+      <div class="game-top"><button id="exit-game" class="icon-btn" aria-label="Voltar ao mapa">←</button><div class="game-round-info"><span class="eyebrow" id="game-round-kicker">RODADA 01</span><strong id="game-round-name">Fundamentos</strong></div><div class="timer-wrap"><svg viewBox="0 0 44 44"><circle class="timer-bg" cx="22" cy="22" r="18"></circle><circle id="timer-circle" class="timer-progress" cx="22" cy="22" r="18"></circle></svg><b id="timer-value">20</b></div></div>
+      <div class="question-progress"><div><span id="question-count">QUESTÃO 1 DE 4</span><span id="question-points">+100 XP</span></div><div class="progress-track"><i id="question-progress-bar"></i></div></div>
+      <article class="question-card"><div class="question-meta"><span class="tag" id="question-type">ANÁLISE DE CENÁRIO</span><span class="muted tiny">SELECIONE UMA RESPOSTA</span></div><h2 id="question-text">Carregando questão...</h2><div id="answer-list" class="answer-list"></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="question-actions"><span class="muted tiny" id="question-hint">O tempo começa ao carregar a questão.</span><button id="next-question" class="btn btn-primary" disabled>PRÓXIMA <span>→</span></button></div></article>
+      <div class="game-footer"><span id="game-player">JOGADOR</span><span>CYBER QUIZ BATTLE <b> / </b> <span id="game-score">0 XP</span></span></div>
+    </section>
+    <section id="screen-round" class="screen result-screen"><div class="result-icon">✓</div><p class="eyebrow">RELATÓRIO DA RODADA</p><h2 id="round-result-title">Rodada concluída</h2><p class="muted" id="round-result-copy"></p><div class="result-stats"><div><b id="round-correct">0/4</b><span>ACERTOS</span></div><div><b id="round-earned">0 XP</b><span>PONTOS NA RODADA</span></div><div><b id="round-accuracy">0%</b><span>APROVEITAMENTO</span></div></div><div class="result-actions"><button id="round-map-btn" class="btn btn-secondary">VER MAPA</button><button id="round-next-btn" class="btn btn-primary">PRÓXIMA RODADA <span>→</span></button></div></section>
+    <section id="screen-final" class="screen result-screen"><div class="result-icon trophy">★</div><p class="eyebrow">MISSÃO CONCLUÍDA</p><h2 id="final-title">Operação finalizada</h2><p class="muted" id="final-copy"></p><div class="final-score"><span>PONTUAÇÃO FINAL</span><b id="final-score-value">0 XP</b></div><div class="rank-panel"><span>CLASSIFICAÇÃO</span><strong id="final-rank">Agente de Segurança</strong><p id="final-rank-copy"></p></div><div class="result-actions"><button id="final-review-btn" class="btn btn-secondary">VER RESUMO</button><button id="restart-btn" class="btn btn-primary">JOGAR NOVAMENTE ↻</button></div></section>
+    <section id="screen-review" class="screen"><div class="section-heading"><div><p class="eyebrow">RELATÓRIO FINAL</p><h2>Resumo da missão</h2><p class="muted">Veja os resultados e os temas que precisam de revisão.</p></div><button id="review-back" class="btn btn-secondary">VOLTAR</button></div><div id="review-content" class="review-content"></div></section>
+    <footer class="global-footer"><span>CONTEÚDO BASEADO NA APOSTILA DA DISCIPLINA</span><span>SEU PROGRESSO FICA SALVO NESTE DISPOSITIVO</span></footer>
+  </main>
+  <script src="js/questions.js"></script><script src="js/app.js"></script>
+</body></html>
